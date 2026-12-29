@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- layers are pre-sized and must decode before the first scroll */
+import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -141,9 +142,9 @@ export default function Craft() {
           <div className="copy">
             <p className="eyebrow rise"><span>Mumbasa Cafe, since 2021</span></p>
             <h1><span className="rise"><span>Community</span></span>{" "}<span className="rise"><span>driven</span></span></h1>
-            <a href="#menu" className="pill">See the menu <Arrow /></a>
+            <Link href="/menu" className="pill">See the menu <Arrow /></Link>
           </div>
-          <a className="step prev" href="#visit" aria-label="Our outlets"><Left /></a>
+          <Link className="step prev" href="/contact" aria-label="Our outlets"><Left /></Link>
           <a className="step next" href="#ingredients" aria-label="See what we offer"><Right /></a>
         </section>
 
@@ -164,7 +165,7 @@ export default function Craft() {
             <p className="eyebrow">Our strength</p>
             <h2>Fresh <br />ingredients</h2>
             <p className="lede">Key to delicious meals, vibrant flavors and culinary excellence.</p>
-            <a href="#menu" className="pill">See the menu</a>
+            <Link href="/menu" className="pill">See the menu</Link>
           </div>
           <svg className="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 6H34V94H78" /></svg>
           <span className="tag t1">Hygiene first</span><span className="tag chip">Quality without compromise</span>
@@ -197,7 +198,7 @@ export default function Craft() {
             <a href={site.orderUrl} className="pill">Order yours</a>
           </div>
           <a className="step prev" href="#stacked" aria-label="Previous section"><Left /></a>
-          <a className="step next" href="#menu" aria-label="Go to the menu"><Right /></a>
+          <Link className="step next" href="/menu" aria-label="Go to the menu"><Right /></Link>
         </section>
       </div>
 

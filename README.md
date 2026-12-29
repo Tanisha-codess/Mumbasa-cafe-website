@@ -1,6 +1,6 @@
 # Mumbasa Cafe
 
-Next.js, GSAP ScrollTrigger and Lenis. A bagel builds itself layer by layer as you scroll. Content comes from mumbasacafe.com.
+Next.js, GSAP ScrollTrigger and Lenis. A bagel builds itself layer by layer as you scroll. Content comes from mumbasacafe.com. Pages: `/`, `/menu`, `/about`, `/gallery`, `/contact`.
 
     npm install
     npm run dev

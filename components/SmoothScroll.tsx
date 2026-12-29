@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,6 +7,8 @@ import Lenis from "lenis";
 
 /** One clock for everything: Lenis eases the scroll, GSAP's ticker drives Lenis. */
 export default function SmoothScroll() {
+  // A fresh instance per page, so no scroll position or target carries across a navigation.
+  const path = usePathname();
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,8 +25,6 @@ export default function SmoothScroll() {
       e.preventDefault();
       history.replaceState(null, "", a.hash);
       lenis.scrollTo(target, { duration: calm ? 0 : 1.6, immediate: calm });
-      if (a.hash === "#menu" && a.dataset.search !== undefined)
-        document.getElementById("menu-search")?.focus({ preventScroll: true });
     };
     document.addEventListener("click", onClick);
     return () => {
@@ -31,6 +32,6 @@ export default function SmoothScroll() {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [path]);
   return null;
 }
