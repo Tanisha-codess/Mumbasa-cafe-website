@@ -1,7 +1,7 @@
 /** Everything the cafe owner will want to edit lives in this file. Content is from mumbasacafe.com. */
 
-/** Dummy number. Replace with the cafe's WhatsApp number: country code first, digits only. */
-const whatsappNumber = "910000000000";
+/** WhatsApp number that receives orders: country code first, digits only. */
+const whatsappNumber = "918109003953";
 const orderMessage = `Hi Mumbasa Cafe, I'd like to place an order.
 
 Outlet:
