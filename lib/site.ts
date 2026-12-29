@@ -1,8 +1,18 @@
 /** Everything the cafe owner will want to edit lives in this file. Content is from mumbasacafe.com. */
+
+/** Dummy number. Replace with the cafe's WhatsApp number: country code first, digits only. */
+const whatsappNumber = "910000000000";
+const orderMessage = `Hi Mumbasa Cafe, I'd like to place an order.
+
+Outlet:
+Items:
+Pickup or delivery:
+Name:`;
+
 export const site = {
   name: "Mumbasa Cafe",
   tagline: "We are an absolute “Community Driven” café.",
-  orderUrl: "https://mumbasacafe.com/onlineorder/",
+  orderUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(orderMessage)}`,
   privacyUrl: "https://mumbasacafe.com/privacypolicy",
   instagram: "https://www.instagram.com/mumbasacafe/",
   owner: "Shyam Food & Beverages",
