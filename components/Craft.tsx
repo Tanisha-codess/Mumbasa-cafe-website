@@ -1,13 +1,14 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- layers are pre-sized and must decode before the first scroll */
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import gsap from "gsap";
 import { createPlayer } from "@/lib/frames";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "@/lib/site";
 import { Arrow, Bag, Left, Right } from "./Icons";
+import { Doodle, Sticker } from "./Stickers";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -102,32 +103,49 @@ export default function Craft() {
 
       <div className="panels">
         <section id="top" className="panel hero">
+          <Sticker name="burger" style={{ right: "7vw", top: "20svh" }} />
+          <Sticker name="chai" className="phone" style={{ left: "43vw", top: "78svh" }} />
+          <Sticker name="fries" style={{ left: "27vw", top: "80svh" }} />
+          <Doodle name="burst" style={{ left: "46vw", top: "15svh" }} />
+          <Doodle name="heart" style={{ right: "14vw", top: "66svh" }} />
+          <p className="note" style={{ left: "calc(var(--pad) + 2.2vw)", top: "84svh", rotate: "-5deg" }}>scroll, we are<br />making you a drink ↓</p>
           <div className="copy">
             <p className="eyebrow rise"><span>Mumbasa Cafe, since 2021</span></p>
             <h1><span className="rise"><span>Community</span></span>{" "}<span className="rise"><span>driven</span></span></h1>
-            <Link href="/menu" className="pill">See the menu <Arrow /></Link>
+            <p className="lede">Chai, cold coffee, cheese-loaded fries and plenty more. Pull up a chair in Indore or Pune.</p>
+            <div className="actions">
+              <Link href="/menu" className="pill">See the menu <Arrow /></Link>
+              <Link href="/contact" className="pill ghost">Find an outlet</Link>
+            </div>
           </div>
           <Link className="step prev" href="/contact" aria-label="Our outlets"><Left /></Link>
           <a className="step next" href="#ingredients" aria-label="See what we offer"><Right /></a>
         </section>
 
         <section id="ingredients" className="panel chalk">
+          <Sticker name="maggi" className="phone" style={{ left: "7vw", top: "24svh" }} />
+          <Sticker name="pizza" style={{ right: "9vw", top: "30svh", "--r": "10deg" } as CSSProperties} />
+          <Doodle name="star" style={{ left: "27vw", top: "33svh" }} />
+          <Doodle name="loop" style={{ left: "22vw", top: "78svh" }} />
           <h2>Variety of foods</h2>
           <div className="chalk-note left">
-            Global cuisines
+            Ramen, pasta, subs
             <svg viewBox="0 0 120 130"><path d="M88 14C40 4 14 44 26 82c8 24 34 36 62 28M74 98l16 11-13 14" /></svg>
           </div>
           <div className="chalk-note right">
             <svg viewBox="0 0 120 90"><path d="M14 40c14-24 74-32 92-8M14 40c4 14 88 10 92-8M14 40l2 26c10 16 82 12 90-8V32M34 48c16 6 40 4 56-4" /></svg>
-            Signature drinks
+            Shakes and mojitos
           </div>
         </section>
 
         <section id="quality" className="panel salmon">
+          <Sticker name="sandwich" className="phone" style={{ right: "11vw", top: "38svh", "--r": "9deg" } as CSSProperties} />
+          <Doodle name="star" style={{ left: "31vw", top: "18svh" }} />
+          <p className="note" style={{ left: "26vw", top: "82svh", rotate: "-4deg" }}>maska bun to<br />bruschetta!</p>
           <div className="copy">
             <p className="eyebrow">Our strength</p>
             <h2>Fresh <br />ingredients</h2>
-            <p className="lede">Key to delicious meals, vibrant flavors and culinary excellence.</p>
+            <p className="lede">Toasts, subs, sandwiches and healthy bowls, made for big flavour and happy plates.</p>
             <Link href="/menu" className="pill">See the menu</Link>
           </div>
           <svg className="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 6H34V94H78" /></svg>
@@ -135,29 +153,39 @@ export default function Craft() {
         </section>
 
         <section id="fresh" className="panel fresh">
+          <Sticker name="donut" className="phone" style={{ right: "10vw", top: "30svh", "--r": "12deg" } as CSSProperties} />
+          <Sticker name="maggi" style={{ left: "30vw", top: "79svh" }} />
+          <Doodle name="heart" style={{ left: "29vw", top: "20svh" }} />
           <div className="copy">
             <p className="eyebrow">Flavour</p>
             <h2>Best <br />taste</h2>
-            <p className="lede">Where flavors harmonize, satisfying every craving.</p>
+            <p className="lede">Indori masala sandwich, old school chili paneer or a Lotus Biscoff shake. Pick your mood.</p>
           </div>
           <svg className="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M30 8H94V70H60" /></svg>
           <span className="tag t1">Delectable desserts</span>
         </section>
 
         <section id="stacked" className="panel stacked">
+          <Sticker name="pizza" className="phone" style={{ right: "9vw", top: "32svh", "--r": "14deg" } as CSSProperties} />
+          <Sticker name="fries" style={{ left: "31vw", top: "78svh", "--r": "-10deg" } as CSSProperties} />
+          <Doodle name="loop" style={{ left: "27vw", top: "22svh" }} />
           <div className="copy">
             <p className="eyebrow">To your doorstep</p>
             <h2>Food <br />delivery</h2>
-            <p className="lede">Convenient, hot and tasty, bringing comfort to your door.</p>
+            <p className="lede">Couch day? Order online and we will bring the comfort to your door, hot and tasty.</p>
           </div>
           <svg className="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M96 6H22V40M40 22H96V88H50" /></svg>
           <ul className="recipe"><li>Variety</li><li>Freshness</li><li>Taste</li><li>Delivery</li></ul>
         </section>
 
         <section id="bite" className="panel bite">
+          <Sticker name="donut" style={{ right: "14vw", top: "24svh", "--r": "10deg" } as CSSProperties} />
+          <Sticker name="burger" style={{ left: "19vw", top: "66svh" }} />
+          <Doodle name="burst" style={{ right: "29vw", top: "20svh" }} />
           <div className="copy">
             <p className="eyebrow">Pocket friendly</p>
             <h2>Come hungry</h2>
+            <p className="lede">Bring your people. Good food, friendly prices and a table waiting.</p>
             <a href={site.orderUrl} className="pill">Order yours</a>
           </div>
           <a className="step prev" href="#stacked" aria-label="Previous section"><Left /></a>

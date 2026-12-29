@@ -22,6 +22,9 @@ h1, h2 { font-family: var(--f-display), serif; font-weight: 400; text-transform:
 .pill { display: inline-flex; align-items: center; gap: .7em; background: var(--ink); color: var(--cream); border-radius: 99px; padding: .85em 1.6em; font-size: .95rem; font-weight: 500; white-space: nowrap; transition: background .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
 .pill svg { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .pill:hover { background: #3a3631; } .pill:hover svg:last-child { transform: translateX(4px); } .pill:active { transform: scale(.97); }
+.pill.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pill.ghost:hover { background: var(--sand); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .pill.small { padding: .6em 1.35em; font-size: .88rem; }
 
 /* nav: a floating bar, so each section's colour runs behind it */
@@ -78,7 +81,7 @@ h1, h2 { font-family: var(--f-display), serif; font-weight: 400; text-transform:
 .chip { right: calc(var(--pad) + 1vw); top: calc(var(--nav) + 73svh); border: 1px solid rgb(23 22 20 / .5); border-radius: 99px; padding: .5em 1.1em; background: var(--salmon); }
 .recipe { position: absolute; right: calc(var(--pad) + 3vw); top: calc(var(--nav) + 5svh); display: flex; gap: 2vw; font-size: .9rem; }
 .bite { background: linear-gradient(var(--shell) 52%, var(--white) 52%); }
-.bite .copy { top: calc(var(--nav) + 7svh); } .bite h2 { font-size: clamp(2.8rem, min(5.6vw, 10.5svh), 6.4rem); }
+.bite .copy { top: calc(var(--nav) + 7svh); } .bite h2 { font-size: clamp(2.8rem, min(5.6vw, 10.5svh), 6.4rem); } .bite .lede { max-width: 17em; }
 .bite .step.prev { background: var(--ink); color: var(--cream); left: var(--pad); top: 76svh; } .bite .step.next { background: var(--sand); color: var(--ink); }
 
 /* rail + floating order button live only as long as the build does */
