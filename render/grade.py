@@ -9,4 +9,4 @@ for f in sorted(glob.glob(os.path.join(src, "*.png"))):
     rgb = ImageEnhance.Color(im.convert("RGB")).enhance(1.14)
     rgb = ImageEnhance.Contrast(rgb).enhance(1.04)
     rgb.putalpha(im.getchannel("A"))
-    rgb.save(os.path.join(dst, os.path.basename(f)[:-4] + ".webp"), quality=80, method=5)
+    rgb.save(os.path.join(dst, os.path.basename(f)[:-4] + ".webp"), quality=76, method=5)

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
+import { createPlayer } from "@/lib/frames";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "@/lib/site";
@@ -10,8 +11,8 @@ import { Arrow, Bag, Left, Right } from "./Icons";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-/** The drink is one pre-rendered sequence, 24 frames per page section (render/drink.py). */
-const FRAMES = 121;
+/** The drink is one pre-rendered sequence, 48 frames per page section (render/drink.py). */
+const FRAMES = 241;
 const IDS = ["top", "ingredients", "quality", "fresh", "stacked", "bite"];
 const LABELS = ["Welcome", "Variety", "Fresh ingredients", "Best taste", "Food delivery", "Order"];
 const frameSrc = (i: number) => `/drink/${String(i).padStart(3, "0")}.webp`;
@@ -21,45 +22,18 @@ export default function Craft() {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useGSAP(() => {
-    const el = root.current!, cv = canvas.current!, ctx = cv.getContext("2d")!;
+    const el = root.current!, cv = canvas.current!;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const spin = { f: 0 };
-    let shown = -1;
-
-    // Draw the nearest decoded frame, so a slow network never blanks the glass.
-    const imgs: (HTMLImageElement | undefined)[] = [];
-    const draw = () => {
-      const want = Math.round(spin.f);
-      let i = want;
-      for (let d = 0; d < FRAMES; d++) {
-        if (imgs[want - d]) { i = want - d; break; }
-        if (imgs[want + d]) { i = want + d; break; }
-      }
-      const img = imgs[i];
-      if (!img || i === shown) return;
-      shown = i;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    // Phones take every other frame: half the download, and blending fills the gaps.
+    const player = createPlayer(cv, FRAMES, frameSrc, matchMedia("(max-width: 760px)").matches ? 2 : 1);
+    // The picture eases after the scroll position, so uneven wheel or finger steps still play evenly.
+    let pos = 0;
+    const play = (_: number, ms: number) => {
+      pos = calm || Math.abs(spin.f - pos) < 0.02 ? spin.f : pos + (spin.f - pos) * (1 - Math.exp(-ms / 70));
+      player.draw(pos);
     };
-    let alive = true;
-    const load = async (i: number) => {
-      const im = new Image();
-      im.src = frameSrc(i);
-      try { await im.decode(); } catch { return; }
-      if (!alive) return;
-      imgs[i] = im;
-      draw();
-    };
-    // Every 8th frame first, then fill the gaps, so the whole story scrubs early.
-    (async () => {
-      await load(0);
-      for (const step of [8, 4, 2, 1]) {
-        const batch = [];
-        for (let i = step; i < FRAMES; i += step) if (!imgs[i]) batch.push(load(i));
-        await Promise.all(batch);
-        if (!alive) return;
-      }
-    })();
+    gsap.ticker.add(play);
 
     // Entrance: the glass slides in from the right edge.
     if (!calm && scrollY < 40) {
@@ -75,7 +49,7 @@ export default function Craft() {
         end: () => `+=${el.offsetHeight - innerHeight}`, scrub: true,
       },
     });
-    tl.to(spin, { f: FRAMES - 1, duration: 5, onUpdate: draw }, 0);
+    tl.to(spin, { f: FRAMES - 1, duration: 5 }, 0);
     // the shake, while the lid is on
     [-16, 18, -14, 12, -7, 0].forEach((rotation, i) =>
       tl.to(".tilt", { rotation, duration: 0.11, ease: "sine.inOut" }, 3.2 + i * 0.11));
@@ -111,7 +85,7 @@ export default function Craft() {
       addEventListener("pointermove", move, { passive: true });
       off = () => removeEventListener("pointermove", move);
     }
-    return () => { alive = false; off(); };
+    return () => { gsap.ticker.remove(play); player.destroy(); off(); };
   }, { scope: root });
 
   return (
@@ -121,7 +95,7 @@ export default function Craft() {
           <img className="plate" src="/drink/coaster.webp" alt="" />
           <div className="serve"><div className="roll"><div className="lean">
             <div className="floor" />
-            <div className="tilt"><canvas ref={canvas} width={900} height={900} /></div>
+            <div className="tilt"><canvas ref={canvas} width={800} height={800} /></div>
           </div></div></div>
         </div>
       </div>

@@ -8,7 +8,7 @@ from mathutils import Matrix, Vector, noise
 
 out, res, spp = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 ONLY = [float(v) for v in sys.argv[4].split(',')] if len(sys.argv) > 4 else None
-PER_SECTION = 24
+PER_SECTION = 48
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
