@@ -2,7 +2,7 @@ import Craft from "@/components/Craft";
 import Menu from "@/components/Menu";
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
-import { site } from "@/lib/site";
+import { photos, reviews, site } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -13,40 +13,64 @@ export default function Home() {
         <Craft />
         <Menu />
         <section id="story" className="story">
-          <p className="eyebrow">Our story</p>
-          <p className="story-line">
-            One bagel, toasted dark. Then one good thing at a time, until it needs both hands.
-          </p>
-          <p className="story-body">
-            {site.name} keeps the counter open so you can watch every layer go on. Sit in with a
-            coffee, or take it with you while it is still warm.
-          </p>
+          <p className="eyebrow">About us</p>
+          <p className="story-line">A contemporary haven for style, culture and connection.</p>
+          <div className="story-body">
+            <p>
+              {site.tagline} Established in 2021, with three chic outlets in Indore and Pune, {site.name} has
+              quickly become a lifestyle destination where modern sophistication meets vibrant energy. Each space
+              is designed to reflect a cool, urban vibe, ideal for meaningful conversations, creative exchanges
+              and unforgettable moments.
+            </p>
+            <p>
+              Our vision is to expand across India, bringing our signature blend of class, taste and
+              affordability to every corner of the country, while upholding the highest standards of hygiene
+              and quality.
+            </p>
+          </div>
+        </section>
+        <section id="gallery" className="gallery">
+          <h2>Gallery</h2>
+          <ul>
+            {photos.map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element -- already sized for the web
+              <li key={p.src}><img src={p.src} alt={p.alt} loading="lazy" /></li>
+            ))}
+          </ul>
+        </section>
+        <section className="reviews">
+          <h2>Guests say</h2>
+          <ul>
+            {reviews.map((r) => (
+              <li key={r.name}><blockquote>{r.text}</blockquote><p>{r.name}</p></li>
+            ))}
+          </ul>
         </section>
         <section id="visit" className="visit">
-          <h2>Come hungry</h2>
+          <h2>Find us</h2>
           <dl>
-            <div>
-              <dt>Find us</dt>
-              {site.address.map((l) => <dd key={l}>{l}</dd>)}
-            </div>
-            <div>
-              <dt>Open</dt>
-              {site.hours.map((h) => <dd key={h.days}>{h.days}<br />{h.time}</dd>)}
-            </div>
-            {(site.phone || site.email || site.instagram) && (
-              <div>
-                <dt>Say hello</dt>
-                {site.phone && <dd><a href={`tel:${site.phone}`}>{site.phone}</a></dd>}
-                {site.email && <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>}
-                {site.instagram && <dd><a href={site.instagram}>Instagram</a></dd>}
+            {site.branches.map((b) => (
+              <div key={b.name}>
+                <dt>{b.name}</dt>
+                <dd>{b.address}</dd>
+                <dd><a href={b.map}>Get directions</a></dd>
               </div>
-            )}
+            ))}
+            <div>
+              <dt>Say hello</dt>
+              {site.contacts.map((c) => (
+                <dd key={c.phone}>{c.name}<br /><a href={`tel:${c.phone.replaceAll(" ", "")}`}>{c.phone}</a></dd>
+              ))}
+              <dd><a href={site.instagram}>Instagram</a></dd>
+            </div>
           </dl>
         </section>
       </main>
       <footer className="footer">
-        <span className="logo">{site.logo}</span>
+        <span className="logo">MUMBASA</span>
+        <span>© {site.owner}</span>
         <span>{site.tagline}</span>
+        <a href={site.privacyUrl}>Privacy policy</a>
         <a href="#top">Back to top</a>
       </footer>
     </>

@@ -4,14 +4,15 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { site } from "@/lib/site";
 import { Arrow, Bag, Left, Right } from "./Icons";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const FRAMES = 40;
 const PARTS = [1, 2, 3, 4, 5];
-const IDS = ["top", "ingredients", "salmon", "fresh", "stacked", "bite"];
-const LABELS = ["Bagel", "Cream cheese", "Salmon", "Cucumber and onion", "Top bun", "Served"];
+const IDS = ["top", "ingredients", "quality", "fresh", "stacked", "bite"];
+const LABELS = ["Welcome", "Variety", "Fresh ingredients", "Best taste", "Food delivery", "Order"];
 const frameSrc = (i: number) => `/bagel/spin/${String(i).padStart(3, "0")}.webp`;
 
 /** When each falling layer enters and lands, in sections scrolled (1 = second section fills the screen). */
@@ -138,74 +139,73 @@ export default function Craft() {
       <div className="panels">
         <section id="top" className="panel hero">
           <div className="copy">
-            <p className="eyebrow rise"><span>Toasted to start</span></p>
-            <h1><span className="rise"><span>Built in</span></span>{" "}<span className="rise"><span>layers</span></span></h1>
+            <p className="eyebrow rise"><span>Mumbasa Cafe, since 2021</span></p>
+            <h1><span className="rise"><span>Community</span></span>{" "}<span className="rise"><span>driven</span></span></h1>
             <a href="#menu" className="pill">See the menu <Arrow /></a>
           </div>
-          <p className="count">One<br /><i /><i /><i /><i /></p>
-          <a className="step prev" href="#visit" aria-label="Visit us"><Left /></a>
-          <a className="step next" href="#ingredients" aria-label="Add the first layer"><Right /></a>
+          <a className="step prev" href="#visit" aria-label="Our outlets"><Left /></a>
+          <a className="step next" href="#ingredients" aria-label="See what we offer"><Right /></a>
         </section>
 
         <section id="ingredients" className="panel chalk">
-          <h2>Spread to start</h2>
+          <h2>Variety of foods</h2>
           <div className="chalk-note left">
-            Same bottom bagel
+            Global cuisines
             <svg viewBox="0 0 120 130"><path d="M88 14C40 4 14 44 26 82c8 24 34 36 62 28M74 98l16 11-13 14" /></svg>
           </div>
           <div className="chalk-note right">
             <svg viewBox="0 0 120 90"><path d="M14 40c14-24 74-32 92-8M14 40c4 14 88 10 92-8M14 40l2 26c10 16 82 12 90-8V32M34 48c16 6 40 4 56-4" /></svg>
-            Whipped cream cheese
+            Signature drinks
           </div>
         </section>
 
-        <section id="salmon" className="panel salmon">
+        <section id="quality" className="panel salmon">
           <div className="copy">
-            <p className="eyebrow">Second layer</p>
-            <h2>Layered <br />with <br />salmon</h2>
-            <p className="lede">Cured, sliced thin and folded by hand, so every bite gets an edge.</p>
+            <p className="eyebrow">Our strength</p>
+            <h2>Fresh <br />ingredients</h2>
+            <p className="lede">Key to delicious meals, vibrant flavors and culinary excellence.</p>
             <a href="#menu" className="pill">See the menu</a>
           </div>
           <svg className="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 6H34V94H78" /></svg>
-          <span className="tag t1">Cured</span><span className="tag chip">Folded, never flat</span>
+          <span className="tag t1">Hygiene first</span><span className="tag chip">Quality without compromise</span>
         </section>
 
         <section id="fresh" className="panel fresh">
           <div className="copy">
-            <p className="eyebrow">Third layer</p>
-            <h2>Fresh by <br />design</h2>
-            <p className="lede">Cold cucumber for the snap. Red onion for the bite.</p>
+            <p className="eyebrow">Flavour</p>
+            <h2>Best <br />taste</h2>
+            <p className="lede">Where flavors harmonize, satisfying every craving.</p>
           </div>
           <svg className="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M30 8H94V70H60" /></svg>
-          <span className="tag t1">Cut to order</span>
+          <span className="tag t1">Delectable desserts</span>
         </section>
 
         <section id="stacked" className="panel stacked">
           <div className="copy">
-            <p className="eyebrow">Last layer</p>
-            <h2>Stacked <br />to finish</h2>
-            <p className="lede">A sesame top, still warm, pressed down once.</p>
+            <p className="eyebrow">To your doorstep</p>
+            <h2>Food <br />delivery</h2>
+            <p className="lede">Convenient, hot and tasty, bringing comfort to your door.</p>
           </div>
           <svg className="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M96 6H22V40M40 22H96V88H50" /></svg>
-          <ul className="recipe"><li>Cream cheese</li><li>Salmon</li><li>Cucumber</li><li>Onion</li></ul>
+          <ul className="recipe"><li>Variety</li><li>Freshness</li><li>Taste</li><li>Delivery</li></ul>
         </section>
 
         <section id="bite" className="panel bite">
           <div className="copy">
-            <p className="eyebrow">Ready when you are</p>
-            <h2>Built to bite</h2>
-            <a href="#menu" className="pill">Order yours</a>
+            <p className="eyebrow">Pocket friendly</p>
+            <h2>Come hungry</h2>
+            <a href={site.orderUrl} className="pill">Order yours</a>
           </div>
-          <a className="step prev" href="#stacked" aria-label="Previous layer"><Left /></a>
+          <a className="step prev" href="#stacked" aria-label="Previous section"><Left /></a>
           <a className="step next" href="#menu" aria-label="Go to the menu"><Right /></a>
         </section>
       </div>
 
       <div className="hud">
-        <nav className="rail" aria-label="Layers">
+        <nav className="rail" aria-label="Sections">
           {IDS.map((id, i) => <a key={id} href={`#${id}`} aria-label={LABELS[i]} aria-current={i ? undefined : "step"} />)}
         </nav>
-        <a href="#menu" className="pill float"><Bag /> Order now <Arrow /></a>
+        <a href={site.orderUrl} className="pill float"><Bag /> Order now <Arrow /></a>
       </div>
     </div>
   );

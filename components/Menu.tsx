@@ -8,7 +8,7 @@ export default function Menu() {
   const [q, setQ] = useState("");
   const term = q.trim().toLowerCase();
   const items = term
-    ? Object.values(menu).flat().filter((i) => `${i.name} ${i.note}`.toLowerCase().includes(term))
+    ? Object.entries(menu).flatMap(([c, list]) => list.filter((i) => `${c} ${i.name} ${i.note ?? ""}`.toLowerCase().includes(term)))
     : menu[tab];
   return (
     <section id="menu" className="menu">
@@ -24,10 +24,10 @@ export default function Menu() {
       <ul key={term ? "search" : tab} aria-live="polite">
         {items.map((i) => (
           <li key={i.name}>
-            <h3>{i.name}</h3><p>{i.note}</p><span>₹{i.price}</span>
+            <h3>{i.name}</h3>{i.note && <p>{i.note}</p>}<span>₹{i.price}</span>
           </li>
         ))}
-        {!items.length && <li className="empty"><p>Nothing matches “{q}”. Try “salmon” or “coffee”.</p></li>}
+        {!items.length && <li className="empty"><p>Nothing matches “{q}”. Try “paneer” or “coffee”.</p></li>}
       </ul>
     </section>
   );

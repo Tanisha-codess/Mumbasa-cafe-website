@@ -8,7 +8,7 @@ const body = Figtree({ subsets: ["latin"], variable: "--f-body" });
 const logo = Outfit({ subsets: ["latin"], variable: "--f-logo" });
 const chalk = Patrick_Hand_SC({ subsets: ["latin"], weight: "400", variable: "--f-chalk" });
 
-export const metadata: Metadata = { title: `${site.name} | Built in layers`, description: site.tagline };
+export const metadata: Metadata = { title: `${site.name} | Community driven café in Indore and Pune`, description: site.tagline };
 export const viewport: Viewport = { themeColor: "#f4ecdf" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
