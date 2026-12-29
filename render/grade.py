@@ -1,7 +1,12 @@
-import sys
+"""PNG renders -> the web frames. usage: grade.py <renderdir> <public/drink>"""
+import glob, os, sys
 from PIL import Image, ImageEnhance
-for src,dst in zip(sys.argv[1::2],sys.argv[2::2]):
-    im=Image.open(src).convert('RGBA'); a=im.getchannel('A'); r=ImageEnhance.Color(im.convert('RGB')).enhance(1.22)
-    r=ImageEnhance.Contrast(r).enhance(1.05); R,G,B=r.split()
-    r=Image.merge('RGB',(R.point(lambda v:min(255,int(v*1.045))),G.point(lambda v:min(255,int(v*1.01))),B.point(lambda v:int(v*.95))))
-    r.putalpha(a); r.save(dst,'WEBP',quality=84,method=5)
+
+src, dst = sys.argv[1], sys.argv[2]
+os.makedirs(dst, exist_ok=True)
+for f in sorted(glob.glob(os.path.join(src, "*.png"))):
+    im = Image.open(f).convert("RGBA")
+    rgb = ImageEnhance.Color(im.convert("RGB")).enhance(1.14)
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.04)
+    rgb.putalpha(im.getchannel("A"))
+    rgb.save(os.path.join(dst, os.path.basename(f)[:-4] + ".webp"), quality=80, method=5)

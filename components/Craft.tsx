@@ -10,20 +10,11 @@ import { Arrow, Bag, Left, Right } from "./Icons";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const FRAMES = 40;
-const PARTS = [1, 2, 3, 4, 5];
+/** The drink is one pre-rendered sequence, 24 frames per page section (render/drink.py). */
+const FRAMES = 121;
 const IDS = ["top", "ingredients", "quality", "fresh", "stacked", "bite"];
 const LABELS = ["Welcome", "Variety", "Fresh ingredients", "Best taste", "Food delivery", "Order"];
-const frameSrc = (i: number) => `/bagel/spin/${String(i).padStart(3, "0")}.webp`;
-
-/** When each falling layer enters and lands, in sections scrolled (1 = second section fills the screen). */
-const DROPS: Record<number, [number, number]> = {
-  1: [0.35, 0.92],
-  2: [1.3, 1.92],
-  3: [2.2, 2.68],
-  4: [2.62, 3.08],
-  5: [3.3, 3.95],
-};
+const frameSrc = (i: number) => `/drink/${String(i).padStart(3, "0")}.webp`;
 
 export default function Craft() {
   const root = useRef<HTMLDivElement>(null);
@@ -35,11 +26,15 @@ export default function Craft() {
     const spin = { f: 0 };
     let shown = -1;
 
-    // Hero rotation: draw the nearest decoded frame, so a slow network never blanks the bagel.
+    // Draw the nearest decoded frame, so a slow network never blanks the glass.
     const imgs: (HTMLImageElement | undefined)[] = [];
     const draw = () => {
-      let i = Math.round(spin.f);
-      while (i > 0 && !imgs[i]) i--;
+      const want = Math.round(spin.f);
+      let i = want;
+      for (let d = 0; d < FRAMES; d++) {
+        if (imgs[want - d]) { i = want - d; break; }
+        if (imgs[want + d]) { i = want + d; break; }
+      }
       const img = imgs[i];
       if (!img || i === shown) return;
       shown = i;
@@ -55,11 +50,20 @@ export default function Craft() {
       imgs[i] = im;
       draw();
     };
-    load(0).then(() => { for (let i = 1; i < FRAMES; i++) load(i); });
+    // Every 8th frame first, then fill the gaps, so the whole story scrubs early.
+    (async () => {
+      await load(0);
+      for (const step of [8, 4, 2, 1]) {
+        const batch = [];
+        for (let i = step; i < FRAMES; i += step) if (!imgs[i]) batch.push(load(i));
+        await Promise.all(batch);
+        if (!alive) return;
+      }
+    })();
 
-    // Entrance: the bagel rolls in from the right edge.
+    // Entrance: the glass slides in from the right edge.
     if (!calm && scrollY < 40) {
-      gsap.from(".roll", { xPercent: 95, rotation: 150, duration: 1.7, ease: "power3.out" });
+      gsap.from(".roll", { xPercent: 80, rotation: 18, duration: 1.6, ease: "power3.out" });
       gsap.from(".hero .rise > span", { yPercent: 110, duration: 1.1, stagger: 0.09, delay: 0.25, ease: "power4.out" });
     }
 
@@ -71,26 +75,15 @@ export default function Craft() {
         end: () => `+=${el.offsetHeight - innerHeight}`, scrub: true,
       },
     });
-    tl.to(spin, { f: FRAMES - 1, duration: 0.8, ease: "sine.inOut", onUpdate: draw }, 0)
-      .fromTo(".tilt", { rotation: -16 }, { rotation: 0, duration: 0.85, ease: "sine.inOut" }, 0);
-    for (const k of PARTS) {
-      const [a, b] = DROPS[k];
-      const part = `.part-${k}`, d = b - a;
-      tl.set(part, { autoAlpha: 1 }, a)
-        .fromTo(part, { y: () => -innerHeight * 0.95, rotation: k % 2 ? -14 : 12 },
-          { y: 0, rotation: 0, duration: d, ease: "power1.in" }, a)
-        .to(`.stack-${k}`, { opacity: 1, duration: 0.05 }, b - 0.045)
-        .set(part, { autoAlpha: 0 }, b + 0.02)
-        // the pile gives a little under each landing
-        .to(".squash", { scaleY: 0.975, scaleX: 1.012, duration: 0.05, ease: "power2.out" }, b)
-        .to(".squash", { scaleY: 1, scaleX: 1, duration: 0.13, ease: "sine.inOut" }, b + 0.05);
-    }
-    // It shrinks to fit the plate, which belongs to the last section
+    tl.to(spin, { f: FRAMES - 1, duration: 5, onUpdate: draw }, 0);
+    // the shake, while the lid is on
+    [-16, 18, -14, 12, -7, 0].forEach((rotation, i) =>
+      tl.to(".tilt", { rotation, duration: 0.11, ease: "sine.inOut" }, 3.2 + i * 0.11));
+    // It shrinks to fit the coaster, which belongs to the last section
     // and so travels at exactly page speed.
     tl.fromTo(".plate", { y: () => innerHeight * 1.2, scale: 0.72 }, { y: 0, scale: 0.72, duration: 1 }, 4)
       .to(".serve", { scale: 0.72, duration: 0.85, ease: "sine.inOut" }, 4.12)
-      .fromTo(".floor", { opacity: 1 }, { opacity: 0, duration: 0.25 }, 4.5)
-      .to({}, { duration: 0.001 }, 4.999);
+      .fromTo(".floor", { opacity: 1 }, { opacity: 0, duration: 0.25 }, 4.5);
 
     // Callout lines draw themselves as their section arrives.
     gsap.utils.toArray<SVGElement>(".lines").forEach((l) =>
@@ -109,7 +102,7 @@ export default function Craft() {
       },
     });
 
-    // The bagel leans gently towards the pointer.
+    // The glass leans gently towards the pointer.
     let off = () => {};
     if (!calm && matchMedia("(hover: hover)").matches) {
       const x = gsap.quickTo(".lean", "x", { duration: 1.1, ease: "power3" });
@@ -124,15 +117,11 @@ export default function Craft() {
   return (
     <div className="craft" ref={root}>
       <div className="stage" aria-hidden="true">
-        <div className="bagel">
-          <img className="plate" src="/bagel/plate.webp" alt="" />
+        <div className="drink">
+          <img className="plate" src="/drink/coaster.webp" alt="" />
           <div className="serve"><div className="roll"><div className="lean">
             <div className="floor" />
-            <div className="squash"><div className="tilt">
-              <canvas ref={canvas} width={1000} height={1000} />
-              {PARTS.map((k) => <img key={k} className={`stack stack-${k}`} src={`/bagel/stack_${k}.webp`} alt="" />)}
-            </div></div>
-            {PARTS.map((k) => <img key={k} className={`part part-${k}`} src={`/bagel/part_${k}.webp`} alt="" />)}
+            <div className="tilt"><canvas ref={canvas} width={900} height={900} /></div>
           </div></div></div>
         </div>
       </div>
