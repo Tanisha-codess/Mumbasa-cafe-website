@@ -122,7 +122,39 @@ h1, h2 { font-family: var(--f-display), serif; font-weight: 400; text-transform:
 .reviews li p { font-weight: 600; }
 .visit { align-content: start; background: var(--cream); padding: clamp(90px, 16svh, 170px) var(--pad); display: grid; grid-template-columns: 5fr 7fr; gap: 50px 6vw; }
 .visit dl { display: flex; flex-wrap: wrap; gap: 40px 6vw; font-size: 1.12rem; } .visit dt { font-weight: 600; margin-bottom: 10px; } .visit dd + dd { margin-top: 10px; } .visit dd a { text-decoration: underline; text-underline-offset: 4px; }
-.footer { background: var(--cream); color: var(--ink); border-top: 1px solid var(--line); padding: 42px var(--pad); display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline; } .footer a:last-child { margin-left: auto; } .footer a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* stickers and doodles */
+.sticker { display: block; width: 110px; aspect-ratio: 1; rotate: var(--r, -6deg); animation: bob 5s ease-in-out infinite alternate; }
+.sticker svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgb(43 29 20 / .22)); }
+.sticker .cut, .sticker .cut * { fill: #fffdf8; stroke: #fffdf8; stroke-width: 17; }
+@keyframes bob { to { translate: 0 -10px; } }
+.doodle { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.note { font-family: var(--f-chalk), cursive; font-size: clamp(1.15rem, 1.6vw, 1.55rem); line-height: 1.15; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* footer: the café front */
+.footer { position: relative; border-top: 1px solid var(--line); }
+.awning { height: 34px; margin-bottom: 30px; background: repeating-linear-gradient(90deg, var(--accent) 0 44px, var(--white) 44px 88px); position: relative; }
+.awning::after { content: ""; position: absolute; inset: 100% 0 auto; height: 22px; background: radial-gradient(circle at 22px 0, var(--accent) 22px, transparent 22.5px) 0 0 / 88px 100%, radial-gradient(circle at 22px 0, var(--white) 22px, transparent 22.5px) 44px 0 / 88px 100%; filter: drop-shadow(0 4px 3px rgb(43 29 20 / .16)); }
+.foot-hello { position: relative; display: grid; justify-items: center; gap: 20px; text-align: center; padding: clamp(56px, 9svh, 100px) var(--pad); }
+.foot-hello h2 { font-size: clamp(2.6rem, 6vw, 6rem); max-width: 9em; text-wrap: balance; }
+.foot-hello .note { display: flex; align-items: center; gap: 8px; rotate: -4deg; } .foot-hello .note .doodle { width: 30px; height: 30px; color: var(--accent); }
+.foot-hello .actions { justify-content: center; }
+.foot-hello .sticker { position: absolute; width: clamp(96px, 11vw, 160px); }
+.foot-hello .f1 { left: 8vw; top: 28%; --r: -12deg; } .foot-hello .f2 { right: 8vw; top: 40%; --r: 12deg; animation-delay: -2s; }
+.foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 4vw; padding: 40px var(--pad); border-top: 1.5px dashed rgb(23 22 20 / .3); }
+.foot-cols > * { display: grid; gap: 8px; align-content: start; justify-items: start; }
+.foot-cols h3 { font-family: var(--f-chalk), cursive; font-weight: 400; font-size: 1.4rem; color: #8a4d12; }
+.foot-cols a { background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat; transition: background-size .35s; } .foot-cols a:hover { background-size: 100% 2px; }
+.foot-word { display: block; width: calc(100% - 2 * var(--pad)); margin: 10px var(--pad) 0; height: auto; overflow: visible; }
+.foot-word text { font-family: var(--f-logo), sans-serif; font-weight: 700; font-size: 232px; fill: var(--ink); }
+.foot-base { display: flex; flex-wrap: wrap; gap: 12px 34px; padding: 26px var(--pad) 36px; font-size: .92rem; }
+.foot-base a { text-decoration: underline; text-underline-offset: 4px; } .foot-base a:last-child { margin-left: auto; }
+@media (max-width: 760px) {
+  .foot-hello .sticker { width: 68px; } .foot-hello .f1 { left: 10px; top: 16px; } .foot-hello .f2 { right: 10px; top: 16px; }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-base a:last-child { margin-left: 0; }
+}
 
 @media (max-width: 1000px) { .nav-hours { display: none; } }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
